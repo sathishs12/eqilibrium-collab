@@ -8,7 +8,7 @@ import { PendingEntry } from "../templates/types";
 // Removed EditModal import, kept DeleteModal
 import { DeleteModal } from "../components/action-modals"; 
 import RecentTags from "../components/RecentTags";
-
+import Link from "next/link";
 // 1. DEFINING INTERNAL TYPES
 interface PrimaryTagDetail {
   value: string;
@@ -347,8 +347,15 @@ export default function Sessions() {
       <main className="flex-1 flex flex-col">
         <header className="w-full h-[60px] bg-white border-b border-[#F0F0F0] flex items-center justify-between px-5">
           <div className="flex items-center gap-3">
-            <img src="/icons/arrow-left.png" alt="Back" className="w-[24px] h-[24px] cursor-pointer" />
-            <h1 className="text-[24px] font-medium text-[#111827]">Sessions</h1>
+           <Link href="/">
+  <img
+    src="/icons/arrow-left.png"
+    alt="Back"
+    className="w-[24px] h-[24px] cursor-pointer"
+  />
+</Link>
+
+<h1 className="text-[24px] font-medium text-[#111827]">Sessions</h1>
           </div>
           {pending.length > 0 && (
             <button
