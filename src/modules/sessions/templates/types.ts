@@ -26,3 +26,5 @@ export interface PendingEntry {
   primaryList: string[];
   primaryInputClosed?: boolean; // Optional field
 }
+
+

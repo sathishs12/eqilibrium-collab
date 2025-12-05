@@ -1,21 +1,31 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const menuItems = [
-  { id: 1, label: "Home", icon: "/icons/home.png" },
-  { id: 2, label: "Dashboard", icon: "/icons/Group.png" },
-  { id: 3, label: "User Tick", icon: "/icons/user-tick.png" },
-  { id: 4, label: "Documents", icon: "/icons/document.png" },
-  { id: 5, label: "Settings", icon: "/icons/Frame.png" },
-  { id: 6, label: "User", icon: "/icons/user.png" },
-  { id: 7, label: "Users", icon: "/icons/users.png" },
-  { id: 8, label: "Pen Tool", icon: "/icons/pen.png" },
+  { id: 1, label: "Home", icon: "/icons/home.png", path: "/" },
+  { id: 2, label: "Dashboard", icon: "/icons/Group.png", path: "/dashboard" },
+  { id: 3, label: "User Tick", icon: "/icons/user-tick.png", path: "/user-tick" },
+  { id: 4, label: "Documents", icon: "/icons/document.png", path: "/documents" },
+  { id: 5, label: "Settings", icon: "/icons/Frame.png", path: "/settings" },
+  { id: 6, label: "User", icon: "/icons/user.png", path: "/user" },
+  { id: 7, label: "Users", icon: "/icons/users.png", path: "/users" },
+  { id: 8, label: "Pen Tool", icon: "/icons/pen.png", path: "/pen-tool" },
 ];
 
 export default function Sidebar() {
   const [active, setActive] = useState(1);
+  const router = useRouter();
+
+  const handleMenuClick = (item: any) => {
+    setActive(item.id);
+    if (item.path) {
+      router.push(item.path);
+    }
+  };
 
   return (
     <aside className="w-[72px] h-screen bg-[#111827] flex flex-col justify-between items-center py-5">
@@ -33,7 +43,7 @@ export default function Sidebar() {
           {menuItems.map((item) => (
             <button
               key={item.id}
-              onClick={() => setActive(item.id)}
+              onClick={() => handleMenuClick(item)}
               className={`w-[40px] h-[40px] flex items-center justify-center rounded-[10px] transition
                 ${active === item.id ? "bg-white/10" : "bg-transparent"}
               `}
@@ -43,7 +53,6 @@ export default function Sidebar() {
                 alt={item.label}
                 width={20}
                 height={20}
-                // className="invert"
               />
             </button>
           ))}
